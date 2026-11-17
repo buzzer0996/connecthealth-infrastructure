@@ -35,7 +35,6 @@ locals {
 }
 
 # SSE-KMS with the AWS managed key avoids a monthly key fee for the state bucket.
-#trivy:ignore:AWS-0132
 resource "aws_s3_bucket" "state" {
   #checkov:skip=CKV_AWS_18:State access is recorded by CloudTrail management events; separate access logging is unnecessary cost for the lab.
   #checkov:skip=CKV_AWS_144:Cross-region replication is out of scope for the lab.
@@ -75,6 +74,7 @@ resource "aws_s3_bucket_versioning" "state" {
   }
 }
 
+#trivy:ignore:AWS-0132
 resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
   bucket = aws_s3_bucket.state.id
 
