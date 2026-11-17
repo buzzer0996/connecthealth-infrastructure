@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars (git-ignored) and adjust. Never put credentials here.
+
+aws_region   = "us-east-1"
+project_name = "connecthealth"
+environment  = "lab"
+owner        = "your-name-or-team"
+
+# Developer access: "identity_center" (recommended) or "iam_role".
+developer_access_mode = "identity_center"
+
+# Required when using Identity Center:
+# identity_center_user_email = "your-work-email@example.com"
+
+# Fallback only (developer_access_mode = "iam_role"):
+# developer_trusted_principal_arns = ["arn:aws:iam::123456789012:role/YourAdminRole"]
+
+# Set to true only right before a deliberate cleanup (see docs/cleanup.md).
+force_destroy_buckets = false

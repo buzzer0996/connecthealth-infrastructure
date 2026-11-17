@@ -1,0 +1,40 @@
+
+# Terraform working files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+terraform.tfstate.d/
+crash.log
+crash.*.log
+.terraform.tfstate.lock.info
+
+# Local configuration and secrets
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+backend.hcl
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.env
+.env.*
+.aws/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and scanner output
+*.log
+*.sarif
+results/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,10 @@
+# Checkov configuration for the CI gate. Individual, justified exceptions are
+# written inline next to the resource (#checkov:skip=<ID>:<reason>) so that
+# every accepted risk is visible in the code it applies to.
+framework:
+  - terraform
+skip-path:
+  - original # the intentionally insecure reference file is scanned separately (report only)
+compact: true
+quiet: true
+download-external-modules: false

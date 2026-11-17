@@ -1,0 +1,9 @@
+# Copy to backend.hcl (git-ignored) and replace the bucket name with the
+# `state_bucket_name` output of ../bootstrap. Then run:
+#   terraform init -backend-config=backend.hcl
+
+bucket       = "your-unique-connecthealth-tfstate-bucket"
+key          = "secure-connecthealth/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true # S3-native state locking (Terraform >= 1.11), no DynamoDB table needed
