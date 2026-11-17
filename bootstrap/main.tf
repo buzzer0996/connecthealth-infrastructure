@@ -34,7 +34,8 @@ locals {
   state_bucket_name = "${var.project_name}-tfstate-${data.aws_caller_identity.current.account_id}"
 }
 
-# trivy:ignore:AVD-AWS-0132 SSE-KMS with the AWS managed key avoids a monthly key fee for the state bucket.
+# SSE-KMS with the AWS managed key avoids a monthly key fee for the state bucket.
+#trivy:ignore:AWS-0132
 resource "aws_s3_bucket" "state" {
   #checkov:skip=CKV_AWS_18:State access is recorded by CloudTrail management events; separate access logging is unnecessary cost for the lab.
   #checkov:skip=CKV_AWS_144:Cross-region replication is out of scope for the lab.

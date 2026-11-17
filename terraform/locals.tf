@@ -7,9 +7,6 @@ locals {
   account_id  = data.aws_caller_identity.current.account_id
   partition   = data.aws_partition.current.partition
 
-  # HTTP is the low-cost lab option. It has no encryption in transit; the
-  # HTTPS production alternative (ALB + ACM) is described in docs/deployment.md.
-  web_port = 80
 
   # Deterministic default: the "a" zone of the selected region.
   availability_zone = coalesce(var.availability_zone, "${var.aws_region}a")
